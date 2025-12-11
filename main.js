@@ -1,7 +1,7 @@
 let url;
 
 function buildUrl(city, lang) {
-  return `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=7a554bcb5f00cf0d718cc12bedce12bd&units=metric&lang=${lang}`;
+  return `https://crimson-recipe-1241.alshwyhym97.workers.dev/?city=${city}&lang=${lang}`;
 }
 
 function loadWeatherData() {
@@ -62,11 +62,11 @@ function fetchData() {
   loader.style.display = "flex";
 
   fetch(url)
-    .then(response => response.json())
-    .then(data => {
-    const savedLang = localStorage.getItem("language") || "en";
-      if (data.cod == "404") {
-        country.innerHTML = "⚠️ المدينة غير موجودة";
+    .then((response) => response.json())
+    .then((data) => {
+      const savedLang = localStorage.getItem("language") || "en";
+      if (!data.weather || !data.weather[0]) {
+        country.innerHTML = "⚠️ المدينة غير موجودة أو خطأ في API";
         temp.innerHTML = "--";
         humidity.innerHTML = "--";
         speed.innerHTML = "--";
@@ -87,9 +87,12 @@ function fetchData() {
       country.innerHTML = data.name;
       humidity.innerHTML = `${data.main.humidity}%`;
       speed.innerHTML = data.wind.speed;
-      dateSpan.innerHTML = new Date(data.dt * 1000).toLocaleString(savedLang, { dateStyle: "full", timeStyle: "medium" })
+      dateSpan.innerHTML = new Date(data.dt * 1000).toLocaleString(savedLang, {
+        dateStyle: "full",
+        timeStyle: "medium",
+      });
     })
-    .catch(err => console.error('Fetch error:', err))
+    .catch((err) => console.error("Fetch error:", err))
     .finally(() => {
       loader.style.display = "none";
     });
