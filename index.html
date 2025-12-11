@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weatherly</title>
+
+  <!-- FontAwesome & Bootstrap -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar navbar-expand-lg shadow-sm px-4 py-3 d-flex justify-content-between">
+    <a class="navbar-brand" href="#">🌤 Weatherly</a>
+    <div class="d-flex gap-2">
+      <div class="dropdown">
+        <button
+          class="btn btn-primary dropdown-toggle"
+          type="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-globe"></i>
+        </button>
+        <ul id="language" class="dropdown-menu">
+          <li id="ar"><a class="dropdown-item" href="#">AR</a></li>
+          <li id="en"><a class="dropdown-item" href="#">EN</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Weather Card ===== -->
+  <div class="card">
+    <form id="searchForm" role="search">
+      <input id="cityInput" type="search" placeholder="Enter city name..." />
+      <button id="searchBtn" type="submit">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </form>
+
+    <div class="card-body">
+      <img id="icon" src="" alt="weather icon" />
+      <p id="description"></p>
+      <span id="temp">--°C</span>
+      <h5 id="country">City, Country</h5>
+      <h6 id="date">
+        <span id="updateText">Latest update:</span> <span class="num"></span>
+      </h6>
+
+      <div class="stats">
+        <div>
+          <i class="fa-solid fa-water"></i>
+          <span id="humidity">--%</span>
+          <span id="humidityText">Humidity</span>
+        </div>
+        <div>
+          <i class="fa-solid fa-wind"></i>
+          <span id="speed">--</span>
+          <span id="windText">Wind Speed</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="loader">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
